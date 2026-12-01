@@ -20,7 +20,7 @@ class IncidentReportInfolist
             Group::make([
                 Section::make('الوصف')->schema([
                     TextEntry::make('description')->hiddenLabel()->wrap()
-                        ->extraAttributes(['style' => 'white-space: pre-wrap; overflow-wrap: anywhere']),
+                        ->extraAttributes(['class' => 'report-description']),
                 ]),
                 Section::make('المرفقات')
                     ->description('روابط الملفات مؤقتة وتنتهي بعد وقت قصير. افتح الملف من هنا عند الحاجة.')

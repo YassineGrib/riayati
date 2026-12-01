@@ -71,8 +71,9 @@ body.fi-body {
 }
 
 /* Watermark in the sidebar */
+/* Never set `position` here: Filament keeps the sidebar `fixed` (off-canvas drawer)
+   below lg, and overriding it makes it take layout width and crush the page on phones. */
 .fi-sidebar {
-    position: relative;
     overflow: hidden;
     background-color: #ffffff;
     border-inline-start: 1px solid #e5e7eb;
@@ -102,6 +103,14 @@ body.fi-body {
 :is(.dark, .dark *) .fi-sidebar::after {
     background-color: #b9d476;
     opacity: 0.07;
+}
+
+/* Phones and tablets: the desktop-sized page watermarks only add noise */
+@media (max-width: 1023px) {
+    .fi-main-ctn::before,
+    .fi-main-ctn::after {
+        display: none;
+    }
 }
 
 /* Ensure main content elements sit safely above watermarks */
@@ -224,6 +233,35 @@ body.fi-body {
     padding-block: 14px !important;
 }
 
+/* Stacked cards on phones: keep each label/value pair tight */
+@media (max-width: 639px) {
+    .fi-ta-table-stacked-on-mobile .fi-ta-cell {
+        padding-block: 4px !important;
+    }
+
+    .fi-ta-table-stacked-on-mobile .fi-ta-cell :is(.fi-ta-col, .fi-ta-text) {
+        padding-block: 2px;
+    }
+
+    /* Label at the start, value at the end, on one line */
+    .fi-ta-table-stacked-on-mobile .fi-ta-cell:has(> .fi-ta-cell-label) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .fi-ta-table-stacked-on-mobile .fi-ta-cell > .fi-ta-cell-label {
+        flex: none;
+        padding: 0;
+    }
+
+    .fi-ta-table-stacked-on-mobile .fi-ta-cell > .fi-ta-cell-label + .fi-ta-cell-content {
+        min-width: 0;
+        text-align: end;
+    }
+}
+
 /* Monospace references */
 .font-mono, [dir="ltr"].font-mono {
     font-family: 'IBM Plex Mono', Consolas, monospace !important;
@@ -245,6 +283,18 @@ body.fi-body {
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.25) !important;
 }
 
+/* Phones: two compact stat cards per row, so the data below is reachable without long scrolling */
+@media (max-width: 639px) {
+    .fi-wi-stats-overview .fi-section-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .fi-wi-stats-overview-stat {
+        padding: 12px 14px !important;
+    }
+}
+
 /* ---------- Section Cards (View Report) ---------- */
 .fi-section {
     border-radius: 12px !important;
@@ -256,6 +306,13 @@ body.fi-body {
 :is(.dark, .dark *) .fi-section {
     background-color: #171a15 !important;
     border-color: #272b23 !important;
+}
+
+/* Keep the reporter's line breaks, but only on the text itself: pre-wrap on the
+   wrapper also renders the template's indentation as blank lines */
+.report-description .fi-in-text-item {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* ---------- Attachment Tiles ---------- */
