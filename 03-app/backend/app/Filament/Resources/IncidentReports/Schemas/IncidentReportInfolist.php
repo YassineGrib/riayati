@@ -11,6 +11,7 @@ use Filament\Infolists\Components\ViewEntry;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Illuminate\Support\HtmlString;
 
 class IncidentReportInfolist
 {
@@ -20,7 +21,9 @@ class IncidentReportInfolist
             Group::make([
                 Section::make('الوصف')->schema([
                     TextEntry::make('description')->hiddenLabel()->wrap()
-                        ->extraAttributes(['class' => 'report-description']),
+                        // Keep the reporter's line breaks (CSS pre-wrap would also show the template's indentation).
+                        ->formatStateUsing(fn (string $state): HtmlString => new HtmlString(nl2br(e($state))))
+                        ->extraAttributes(['style' => 'overflow-wrap: anywhere']),
                 ]),
                 Section::make('المرفقات')
                     ->description('روابط الملفات مؤقتة وتنتهي بعد وقت قصير. افتح الملف من هنا عند الحاجة.')

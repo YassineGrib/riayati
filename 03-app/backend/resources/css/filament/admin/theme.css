@@ -308,13 +308,6 @@ body.fi-body {
     border-color: #272b23 !important;
 }
 
-/* Keep the reporter's line breaks, but only on the text itself: pre-wrap on the
-   wrapper also renders the template's indentation as blank lines */
-.report-description .fi-in-text-item {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
 /* ---------- Attachment Tiles ---------- */
 .attachment-tile {
     border: 1px solid #e5e7eb;
